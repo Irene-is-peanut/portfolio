@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Irene Li — The Toile Archive</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="The Toile Archive: a walkable house of garments, forms, and printed matter by fashion designer Irene Li, based in New York.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23edebe6'/%3E%3Cpath d='M18 56V28a14 14 0 0 1 28 0v28' fill='none' stroke='%23232522' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <script>
+    // Resolve the display language before CSS/paint so Chinese visitors never
+    // see an English flash. i18n.js adopts this exact value at startup.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('toile-archive:lang'); } catch (e) {}
+      var lang = saved === 'zh' || saved === 'en' ? saved : 'en';
+      if (!saved) {
+        var list = navigator.languages || [navigator.language, navigator.userLanguage];
+        for (var i = 0; i < list.length; i++) {
+          if (/^zh([-_]|$)/i.test(list[i] || '')) { lang = 'zh'; break; }
+        }
+      }
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.dataset.lang = lang;
+      // The 3D stage locks the viewport in style.css; this page is a scrolling
+      // reading room, so html itself must opt out of that lock too.
+      document.documentElement.classList.add('work-page');
+    })();
+  </script>
+</head>
+<body class="work-page">
+
+<header class="work-head">
+  <div class="work-head-left">
+    <a href="index.html" id="work-back" class="work-back" data-i18n="work.back">← Back to the house</a>
+    <span class="work-head-sep" aria-hidden="true">/</span>
+    <span class="work-head-brand">Irene Li</span>
+  </div>
+  <div class="work-head-right">
+    <a href="index.html" id="work-room-link" class="nav-link"></a>
+    <button type="button" class="nav-link lang-toggle" data-lang-toggle data-i18n="lang.switchLabel" data-i18n-attr="aria-label:lang.switchAria">中文</button>
+  </div>
+</header>
+
+<main class="work-body">
+  <div class="work-intro">
+    <p class="work-eyebrow" id="work-eyebrow"></p>
+    <h1 class="work-title" id="work-title"></h1>
+    <p class="work-note" id="work-note"></p>
+    <p class="work-count" id="work-count"></p>
+  </div>
+
+  <div id="work-gallery" class="work-gallery" aria-label="Complete work" data-i18n-attr="aria-label:work.aria"></div>
+  <p id="work-empty" class="work-empty" hidden data-i18n="work.empty">This work has no images.</p>
+
+  <footer class="work-foot">
+    <a id="work-foot-back" href="index.html" data-i18n="work.back">← Back to the house</a>
+    <span>Irene Li · The Toile Archive</span>
+  </footer>
+</main>
+
+<script type="module" src="assets/js/work-page.js?v=14"></script>
+</body>
+</html>

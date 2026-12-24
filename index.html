@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Irene Li — Fashion Designer · The Toile Archive</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="The Toile Archive: a walkable house of garments, forms, and printed matter by fashion designer Irene Li, based in New York.">
+  <meta property="og:title" data-i18n-attr="content:og.title" content="Irene Li — The Toile Archive">
+  <meta property="og:description" data-i18n-attr="content:og.description" content="A house of garments, forms, and printed matter. Walk four rooms of original work by fashion designer Irene Li.">
+  <meta property="og:image" content="works/fashion/the-laurel-pulse/laurel-pulse-board.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23edebe6'/%3E%3Cpath d='M18 56V28a14 14 0 0 1 28 0v28' fill='none' stroke='%23232522' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=14">
+  <script>
+    // Resolve the display language before CSS/paint so Chinese visitors never
+    // see an English flash. i18n.js adopts this exact value at startup.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('toile-archive:lang'); } catch (e) {}
+      var lang = saved === 'zh' || saved === 'en' ? saved : 'en';
+      if (!saved) {
+        var list = navigator.languages || [navigator.language, navigator.userLanguage];
+        for (var i = 0; i < list.length; i++) {
+          if (/^zh([-_]|$)/i.test(list[i] || '')) { lang = 'zh'; break; }
+        }
+      }
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
+</head>
+<body>
+
+<div id="stage" aria-hidden="true">
+  <canvas id="stage-canvas"></canvas>
+</div>
+
+<div id="door">
+  <div class="door-top">
+    <span class="door-wordmark">Irene Li</span>
+    <span class="door-top-note" data-i18n="door.topNote">Fashion designer · New York</span>
+    <div class="door-top-links">
+      <a href="#index" id="door-index" data-i18n="nav.index">Index</a>
+      <a href="#about" id="door-about" data-i18n="nav.about">About</a>
+      <button type="button" class="lang-toggle" data-lang-toggle data-i18n="lang.switchLabel" data-i18n-attr="aria-label:lang.switchAria">中文</button>
+    </div>
+  </div>
+
+  <div class="door-copy">
+    <p class="door-eyebrow" data-i18n="door.eyebrow">01 — The Toile Archive</p>
+    <h1>Irene<br>Li</h1>
+    <p class="door-lede" data-i18n="door.lede">A house of garments, forms, and printed matter. Step inside to walk four rooms of original work.</p>
+    <div class="door-actions">
+      <button type="button" id="enter-room" class="enter-button"><span data-i18n="door.enter">Enter the house</span> <span aria-hidden="true">→</span></button>
+      <span class="door-actions-note" data-i18n="door.enterNote">or click the doorway</span>
+    </div>
+  </div>
+
+  <div class="door-bottom">
+    <nav class="door-bottom-links" aria-label="Exhibition rooms" data-i18n-attr="aria-label:nav.roomsAria">
+      <button type="button" class="door-room-link" data-room="fashion" data-i18n="room.fashion">Fashion</button>
+      <span class="door-sep" aria-hidden="true">·</span>
+      <button type="button" class="door-room-link" data-room="sculpture" data-i18n="room.sculpture">Sculpture</button>
+      <span class="door-sep" aria-hidden="true">·</span>
+      <button type="button" class="door-room-link" data-room="zine" data-i18n="room.zine">Zine</button>
+      <span class="door-sep" aria-hidden="true">·</span>
+      <button type="button" class="door-room-link" data-room="still-moving-image" data-i18n="room.still-moving-image">Still moving image</button>
+    </nav>
+    <span data-i18n="nav.hint">Drag to look · Click a work to inspect</span>
+  </div>
+</div>
+
+<header id="topbar" hidden>
+  <div class="topbar-left">
+    <button type="button" id="top-home" class="topbar-brand" data-i18n-attr="aria-label:nav.homeAria">Irene Li</button>
+    <span id="topbar-room" class="topbar-room" data-i18n="room.entrance">The entrance</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" id="top-index" class="nav-link" data-i18n="nav.index">Index</button>
+    <button type="button" id="top-about" class="nav-link" data-i18n="nav.about">About</button>
+    <button type="button" class="nav-link lang-toggle" data-lang-toggle data-i18n="lang.switchLabel" data-i18n-attr="aria-label:lang.switchAria">中文</button>
+  </div>
+</header>
+
+<nav id="roombar" aria-label="Exhibition rooms" data-i18n-attr="aria-label:nav.roomsAria" hidden>
+  <div class="room-links">
+    <button type="button" class="room-link" data-room="fashion" data-i18n="room.fashion">Fashion</button>
+    <button type="button" class="room-link" data-room="sculpture" data-i18n="room.sculpture">Sculpture</button>
+    <button type="button" class="room-link" data-room="zine" data-i18n="room.zine">Zine</button>
+    <button type="button" class="room-link" data-room="still-moving-image" data-i18n="room.still-moving-image">Still moving image</button>
+  </div>
+  <span class="room-hint" data-i18n="nav.hint">Drag to look · Click a work to inspect</span>
+</nav>
+
+<section id="index" class="layer" hidden aria-label="Work index" data-i18n-attr="aria-label:index.aria">
+  <div class="layer-head">
+    <span class="layer-head-title" data-i18n="index.title">Index</span>
+    <div class="topbar-right">
+      <button type="button" class="nav-link lang-toggle" data-lang-toggle data-i18n="lang.switchLabel" data-i18n-attr="aria-label:lang.switchAria">中文</button>
+      <button type="button" id="index-close" class="nav-link layer-close" data-i18n="nav.close">Close</button>
+    </div>
+  </div>
+  <div id="index-body" class="index-body"></div>
+</section>
+
+<section id="about" class="layer" hidden aria-label="About Irene Li" data-i18n-attr="aria-label:about.aria">
+  <div class="layer-head">
+    <span class="layer-head-title" data-i18n="about.title">About</span>
+    <div class="topbar-right">
+      <button type="button" class="nav-link lang-toggle" data-lang-toggle data-i18n="lang.switchLabel" data-i18n-attr="aria-label:lang.switchAria">中文</button>
+      <button type="button" id="about-close" class="nav-link layer-close" data-i18n="nav.close">Close</button>
+    </div>
+  </div>
+  <div class="about-body">
+    <h2>Irene Li</h2>
+    <p data-i18n="about.p1">Irene Li is a fashion designer from Shanghai, China, currently studying Fashion Design at Parsons School of Design in New York. Her work moves between costume, ready-to-wear, sculpture, and zines, often beginning with the body as a site of transformation — through draping, botanical forms, and imagined worlds.</p>
+    <p data-i18n="about.p2">The Laurel Pulse was created for the 2024 Costume Art theme of the Met Costume Institute Gala, The Vital Body: Fashion &amp; Catholic Imagery, and selected as one of five national finalists in the Met Costume Institute x Vogue competition.</p>
+    <ul class="about-facts">
+      <li><span data-i18n="about.fact.basedIn">Based in</span><span data-i18n="about.value.newYork">New York</span></li>
+      <li><span data-i18n="about.fact.from">From</span><span data-i18n="about.value.shanghai">Shanghai, China</span></li>
+      <li><span data-i18n="about.fact.studies">Studies</span><span data-i18n="about.value.studies">Fashion Design, Parsons School of Design</span></li>
+      <li><span data-i18n="about.fact.instagram">Instagram</span><a href="https://www.instagram.com/byir_ene/" target="_blank" rel="noopener noreferrer">@byir_ene</a></li>
+      <li><span data-i18n="about.fact.contact">Contact</span><a href="mailto:13917640164@163.com">13917640164@163.com</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="plate" class="layer" hidden aria-label="Artwork detail" data-i18n-attr="aria-label:plate.aria">
+  <div class="layer-head">
+    <span class="layer-head-title">Irene Li</span>
+    <div class="topbar-right">
+      <button type="button" class="nav-link lang-toggle" data-lang-toggle data-i18n="lang.switchLabel" data-i18n-attr="aria-label:lang.switchAria">中文</button>
+      <button type="button" id="plate-close" class="nav-link layer-close" data-i18n="nav.close">Close</button>
+    </div>
+  </div>
+  <div class="plate-stage">
+    <div id="plate-loading" class="plate-loading" hidden>
+      <span class="plate-spinner" aria-hidden="true"></span>
+      <span data-i18n="plate.loading">Loading original work…</span>
+    </div>
+    <img id="plate-img" alt="" width="1200" height="900" loading="lazy">
+  </div>
+  <div class="plate-foot">
+    <div>
+      <h2 id="plate-title" class="plate-title"></h2>
+      <p id="plate-note" class="plate-note"></p>
+    </div>
+    <div class="plate-links">
+      <a id="plate-all" data-i18n="plate.all">View all images of this work</a>
+      <a id="plate-file" target="_blank" rel="noopener noreferrer" data-i18n="plate.file">Open original file</a>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="assets/js/app.js?v=14"></script>
+</body>
+</html>
