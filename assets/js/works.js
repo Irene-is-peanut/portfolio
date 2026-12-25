@@ -25,14 +25,14 @@ export const ROOMS = [
     name: 'Zine',
     note: 'Printed fragments and collected worlds.',
     center: [10, -10],
-    view: { pos: [10, 1.65, -7.6], yaw: Math.PI }
+    view: { pos: [10, 1.65, -11.5], yaw: Math.PI }
   },
   {
     id: 'still-moving-image',
     name: 'Still moving image',
     note: 'Super 8 frames and quiet studies.',
     center: [0, -10],
-    view: { pos: [0, 1.65, -7.6], yaw: Math.PI }
+    view: { pos: [0, 1.65, -11.5], yaw: Math.PI }
   }
 ];
 

@@ -1,9 +1,9 @@
-import { ROOMS, WORKS, workFile, roomById } from './works.js?v=14';
-import { createGallery } from './room3d.js?v=14';
+import { ROOMS, WORKS, workFile, roomById } from './works.js?v=15';
+import { createGallery } from './room3d.js?v=15';
 import {
   t, initI18n, currentLang, setLanguage, onLanguageChange,
   roomText, workText
-} from './i18n.js?v=14';
+} from './i18n.js?v=15';
 
 initI18n();
 

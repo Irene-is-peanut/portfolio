@@ -6,8 +6,8 @@
  * interior galleries; every texture and artwork is local.
  */
 import * as THREE from '../../vendor/three.module.min.js';
-import { WORKS } from './works.js?v=14';
-import { t } from './i18n.js?v=14';
+import { WORKS } from './works.js?v=15';
+import { t } from './i18n.js?v=15';
 
 const Z = 5.0;          // back plane of the wall, shared with the interior room boundary
 const DEPTH = 0.62;     // wall thickness — the whole elevation sits OUTSIDE the rooms (z >= Z),

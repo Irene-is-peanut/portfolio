@@ -14,13 +14,13 @@
  * raycast `clickable` list, so artwork picking and camera routes are intact.
  */
 import * as THREE from '../../vendor/three.module.min.js';
-import { t, roomText } from './i18n.js?v=14';
+import { t, roomText } from './i18n.js?v=15';
 
 const VERDIGRIS = 0xa8b7a9;
 const WALL_H = 4.2;
 
 /** Localised wall lettering, repainted in place when the language changes. */
-function wallTitle(room) {
+export function wallTitle(room) {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 512;

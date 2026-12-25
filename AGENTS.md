@@ -22,7 +22,8 @@ assets/js/app.js               Door click, overlays, hash routes, index/plate lo
 assets/js/work-page.js         Complete-work page: gallery build, localised copy, back links
 assets/js/i18n.js              EN/ZH dictionary, detection, localStorage, change listeners
 assets/js/facade.js            Three-storey townhouse façade, vitrines, banners, forecourt
-assets/js/fashion-room.js       Room 01 fitting: trim, floor inlay, display table, lighting track, wall title
+assets/js/fashion-room.js       Room 01 fitting: trim, floor inlay, display table, lighting track, wall title; exports wallTitle()
+assets/js/rooms-decor.js       Rooms 02–04 themed fitting: cast plinth & drape, print table & folio rail, Super 8 projector & lightbox
 assets/js/room3d.js            Three.js camera, four rooms, wall mounting, loading animation
 assets/js/works.js             ROOMS + WORKS catalogue; workFile() resolves each file path
 assets/js/galleries.js         GALLERIES: full ordered image set per project + dimensions
@@ -75,6 +76,8 @@ The works are the designer's originals, not design material to edit.
    4b. **Canvas lettering on opaque materials needs an opaque background.** `facade.js`'s `textTexture(..., { bg })` fills the canvas before drawing; the entrance banners pass `bg: '#a8b7a9'`. A transparent canvas used as `map` on a non-transparent `MeshStandardMaterial` uploads as RGB(0,0,0) — the two doorway "pillars" render solid black. `makeBanner` also sets `alphaTest = 0.05` as a second guard. `paintText()` must fill `bg` on every repaint (fonts ready / language switch).
 5. **Hash routes are read once at startup.** `app.js` parses `location.hash` on module load; there is no `hashchange` listener. When testing deep links via CDP, force a full navigation (e.g. add `?v=1`).
 6. **Room plan.** Walls are 4.2m high, `HALF = 5`, `EYE = 1.65`, arch `2.2 × 2.75`; room centers are `[0,0]`, `[10,0]`, `[10,-10]`, `[0,-10]`. Doorways are offset to force a spiral walk (`LEG` + `GRAPH` + `shortestPath()` drive camera travel). For the original Cargo mirror's navigation pitfalls, see `D:/code/website/AGENTS.md` — do not mix its scripts into this project.
+   `ROUTE` and the final `LEG` waypoints for `zine` and `still-moving-image` are at `z = -11.5` (not `-8.2`), so the south-wall titles (y ≈ 3.4) and themed foreground furniture stay inside the arrival frame. Keep `ROOMS[].view` in `works.js` aligned.
+   Interior fittings (`fashion-room.js`, `rooms-decor.js`) share the same trim, floor inlay, ceiling track and localised `wallTitle()` grammar; they are purely decorative and never enter `clickable`. Every canvas title repaints through the returned `setLanguage()` hook.
    `u` is the frame centre in metres along the wall from the room centre (10m walls, so ±5 are the edges); `mountWork()` derives the real width from `maxW`/`maxH` + `aspect`, then adds a 0.036m bronze hairline. The two entrance-wall laurel-pulse frames are intentionally equal-sized (3.0 m art width each), symmetric around `u = 0` with a 0.5m gap and equal side margins — see the calculation comment in `works.js`. Re-derive their `u` values if any `maxW`, `maxH` or aspect changes.
 
 ## Bilingual copy (EN / ZH)

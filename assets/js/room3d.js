@@ -1,8 +1,9 @@
 import * as THREE from '../../vendor/three.module.min.js';
-import { ROOMS, WORKS, workFile } from './works.js?v=14';
-import { buildFacade } from './facade.js?v=14';
-import { decorateFashionRoom } from './fashion-room.js?v=14';
-import { t, workText } from './i18n.js?v=14';
+import { ROOMS, WORKS, workFile } from './works.js?v=15';
+import { buildFacade } from './facade.js?v=15';
+import { decorateFashionRoom } from './fashion-room.js?v=15';
+import { decorateOtherRooms } from './rooms-decor.js?v=15';
+import { t, workText } from './i18n.js?v=15';
 
 const WALL_H = 4.2;
 const HALF = 5;
@@ -21,8 +22,8 @@ const ROUTE = {
   door:     { pos: [-4.2, 2.35, 22.94], yaw: -0.105, pitch: 0.175, fov: 50 },
   fashion:  { pos: [0, EYE, 2.4], yaw: 0 },
   sculpture:{ pos: [10, EYE, 1.6], yaw: 0 },
-  zine:     { pos: [10, EYE, -8.2], yaw: Math.PI },
-  'still-moving-image': { pos: [0, EYE, -8.2], yaw: Math.PI }
+  zine:     { pos: [10, EYE, -11.5], yaw: Math.PI },
+  'still-moving-image': { pos: [0, EYE, -11.5], yaw: Math.PI }
 };
 
 function doorView() {
@@ -50,10 +51,10 @@ const LEG = {
   'fashion>door': [[0, 1.89, 5.7], [0, 1.89, 7.0], [-4.2, 2.35, 22.94]],
   'fashion>sculpture': [[4.5, EYE, -2.5], [5.5, EYE, -2.5], [10, EYE, 1.6]],
   'sculpture>fashion': [[5.5, EYE, -2.5], [4.5, EYE, -2.5], [0, EYE, 2.4]],
-  'sculpture>zine': [[12.5, EYE, -4.5], [12.5, EYE, -5.5], [10, EYE, -8.2]],
+  'sculpture>zine': [[12.5, EYE, -4.5], [12.5, EYE, -5.5], [10, EYE, -11.5]],
   'zine>sculpture': [[12.5, EYE, -5.5], [12.5, EYE, -4.5], [10, EYE, 1.6]],
-  'zine>still-moving-image': [[5.5, EYE, -12.5], [4.5, EYE, -12.5], [0, EYE, -8.2]],
-  'still-moving-image>zine': [[4.5, EYE, -12.5], [5.5, EYE, -12.5], [10, EYE, -8.2]]
+  'zine>still-moving-image': [[5.5, EYE, -12.5], [4.5, EYE, -12.5], [0, EYE, -11.5]],
+  'still-moving-image>zine': [[4.5, EYE, -12.5], [5.5, EYE, -12.5], [10, EYE, -11.5]]
 };
 
 function shortestPath(from, to) {
@@ -409,6 +410,14 @@ export function createGallery(canvas, { onSelectWork, onRoomChange, onEnterHouse
     room: ROOMS[0]
   });
 
+  // Rooms 02–04 get the same architectural grammar with furniture keyed to
+  // their own subject matter (cast form, printed matter, Super 8 frames).
+  const otherRooms = decorateOtherRooms({
+    scene, addBox,
+    materials: { plasterMat, toileMat, bronzeMat, inkMat },
+    rooms: ROOMS
+  });
+
   const metaReady = fetch('assets/js/work-meta.json')
     .then((res) => res.json())
     .then((data) => { meta = data; })
@@ -645,6 +654,7 @@ export function createGallery(canvas, { onSelectWork, onRoomChange, onEnterHouse
       refreshLabels();
       facade?.setLanguage?.();
       fashionRoom.setLanguage();
+      otherRooms.setLanguage();
       if (pendingLoads > 0) drawLoader(performance.now());
     },
     currentRoom: () => currentRoom

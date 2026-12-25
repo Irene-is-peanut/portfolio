@@ -6,12 +6,12 @@
  * galleries.js supplies the ordered, byte-identical original files. Reached by
  * clicking any work in the 3D house or the 2D index (same-tab navigation).
  */
-import { WORKS, roomById } from './works.js?v=14';
-import { galleryFor } from './galleries.js?v=14';
+import { WORKS, roomById } from './works.js?v=15';
+import { galleryFor } from './galleries.js?v=15';
 import {
   t, initI18n, currentLang, setLanguage, onLanguageChange,
   roomText, workText
-} from './i18n.js?v=14';
+} from './i18n.js?v=15';
 
 initI18n();
 
